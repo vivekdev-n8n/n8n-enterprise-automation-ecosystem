@@ -19,7 +19,7 @@
     },
     {
       "parameters": {
-        "content": "## 🟢 Universal Configuration\n\nUniversal configuration node. Update this ONE node to configure the entire workflow.\n\nAll credentials stored here for easy client handoff.\n\n**Value:** Switching clients takes <5 minutes by updating only this node.",
+        "content": "## 🟢 Universal Configuration\n\nUniversal configuration node. Update this ONE node to configure the entire workflow.\n\nAll environment config (Base IDs, Sheet IDs, Brand Name, AI Mode) stored here for easy client handoff. All API keys are securely managed via n8n Credentials Vault.\n\n**Value:** Switching clients takes <5 minutes by updating only this node.",
         "height": 482,
         "width": 400,
         "color": "#0F172A"

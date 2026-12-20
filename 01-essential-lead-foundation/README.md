@@ -1,6 +1,3 @@
-### `01-essential-lead-foundation/README.md` (Copy-Paste Karein)
-
-```markdown
 # 01. Essential Lead Capture & Welcome System (Open-Source)
 
 ![Workflow Architecture](architecture-canvas.png)

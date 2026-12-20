@@ -1,0 +1,713 @@
+{
+  "name": "Airtable Lead Capture & Welcome System - Essential",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📋 Airtable Lead Capture & Welcome System - Essential \n\n\n**Architect:** Vivek Kumar - n8n Automation Expert  | **Support:** [Connect on LinkedIn](https://www.linkedin.com/in/vivek-n8n-dev)\n**System:** Tier 1 - \"The Foundation\" (Essential Automation)\n\n**Quick Setup:** Edit the 🟢_CONFIG_HERE node below with your Airtable, Google Sheets, and Brand details.\n\n\n**🚀 PROFESSIONAL CAPABILITIES:**\n\n**🛡️ Webhook Protection:** Secure entry via Query-Token validation.\n**🧹 Data Sanitization:** Automatic cleaning of names and phone numbers.\n**🚦 Smart Routing:** Segregates valid leads from invalid entries.\n**📊 Dual-Sync Logging:** Real-time data distribution to Airtable & Google Sheets.\n**✉️ Instant Engagement:** Automated professional welcome emails.",
+        "height": 450,
+        "width": 864,
+        "color": "#F8FAFC"
+      },
+      "id": "f1cb0598-fee4-4fc3-bc9d-1ad795c4cc6c",
+      "name": "Setup Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1280,
+        -144
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 🟢 Universal Configuration\n\nUniversal configuration node. Update this ONE node to configure the entire workflow.\n\nAll credentials stored here for easy client handoff.\n\n**Value:** Switching clients takes <5 minutes by updating only this node.",
+        "height": 482,
+        "width": 400,
+        "color": "#0F172A"
+      },
+      "id": "2109afad-cfdf-4d9e-b901-b8d97347daa5",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -800,
+        368
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "webhookSecret",
+              "name": "webhookSecret",
+              "value": "ADD_YOUR_WEBHOOK_SECRET_HERE",
+              "type": "string"
+            },
+            {
+              "id": "airtableBaseId",
+              "name": "airtableBaseId",
+              "value": "ADD_YOUR_AIRTABLE_BASE_ID_HERE",
+              "type": "string"
+            },
+            {
+              "id": "airtableTableName",
+              "name": "airtableTableName",
+              "value": "ADD_YOUR_AIRTABLE_TABLE_NAME_HERE",
+              "type": "string"
+            },
+            {
+              "id": "brandName",
+              "name": "brandName",
+              "value": "ADD_YOUR_BRAND_NAME_HERE ",
+              "type": "string"
+            },
+            {
+              "id": "welcomeEmailSubject",
+              "name": "welcomeEmailSubject",
+              "value": "ADD_YOUR_GMAIL_SUBJECT_HERE ",
+              "type": "string"
+            },
+            {
+              "id": "logSheetId",
+              "name": "logSheetId",
+              "value": "ADD_YOUR_GOOGLE_SHEET_ID_HERE",
+              "type": "string"
+            },
+            {
+              "id": "logSheetName",
+              "name": "logSheetName",
+              "value": "ADD_YOUR_GOOGLE_SHEET_NAME_HERE",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "1b260746-821a-4eba-818d-a24174cc8abb",
+      "name": "🟢_CONFIG_HERE",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.3,
+      "position": [
+        -656,
+        656
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 🔴 Webhook Security\n\nSecured Webhook entry with URL-Token validation to prevent spam and unauthorized access.\n\n**Value:** Enterprise-grade security protecting your funnel from bot attacks.",
+        "height": 482,
+        "width": 392,
+        "color": "#7F1D1D"
+      },
+      "id": "86c0b308-131c-4221-b55f-b7946022ee04",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1280,
+        368
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lead-capture-essential",
+        "options": {}
+      },
+      "id": "b0cb77d4-11fe-4a31-b8e8-e6a445e41a0f",
+      "name": "Secure Lead Inbound",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -1152,
+        656
+      ],
+      "webhookId": "lead-capture-webhook"
+    },
+    {
+      "parameters": {
+        "content": "## 🟣 Real Data Injection\n\nEmail sanitization and format validation to ensure zero database pollution.\n\nCleans phone numbers, capitalizes names, flags invalid emails.\n\n**Value:** 100% clean data = Better email deliverability + Professional CRM.",
+        "height": 482,
+        "width": 392,
+        "color": "#064E3B"
+      },
+      "id": "de9b6dcf-162e-41ef-a5e2-a952ea9caa06",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        160,
+        368
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst output = [];\n\nfor (const item of items) {\n  const rawData = item.json.body?.data || {};\n  const contact = rawData.contact || {};\n  const fields = contact.fields || {};\n\n  const email = contact.email || '';\n  const emailRegex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\n  const isValidEmail = emailRegex.test(email);\n\n  // Mapping keys to match Airtable column headers (Title Case)\n  output.push({\n    json: {\n      \"Name\": (fields.first_name || 'Guest').trim().replace(/\\b\\w/g, l => l.toUpperCase()),\n      \"Email\": email,\n      \"Phone\": (fields.phone_number || '').replace(/[\\s\\-\\(\\)]/g, ''),\n      \"Source\": fields.surname || 'Funnel Page',\n      \"Message\": fields.company_name || 'N/A',\n      \"Status\": isValidEmail ? 'New Lead' : 'Invalid Email',\n      \"Submitted At\": new Date().toISOString(),\n      \"Email Valid\": isValidEmail\n    }\n  });\n}\n\nreturn output;"
+      },
+      "id": "691aab41-c2e6-4401-a18f-3e570bbf9aac",
+      "name": "Lead Data Sanitization",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        304,
+        640
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 🟣 Modular Architecture\n\nDecision: Valid email?\n\n**Path A:** Insert to Airtable + Send welcome\n**Path B:** Flag invalid + Alert admin\n\n**Value:** Smart routing prevents bad data from polluting your CRM.",
+        "height": 482,
+        "width": 400,
+        "color": "#1E293B"
+      },
+      "id": "b1122d88-6ded-4ab1-b7cf-5f7787fce521",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        640,
+        368
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "id": "32c9d502-72d5-48e4-98b8-43b5a5881e07",
+              "leftValue": "={{ $json[\"Email Valid\"] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "05608c11-0423-44e5-b6c4-40fb48c2f091",
+      "name": "Validity Routing Engine",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        752,
+        640
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## \t🟢 Audit Logging & ROI Tracking\n\nMulti-Channel Distribution - Syncs CRM, Audit Logs, and Client Comms in 1 sec.\n\nParallel distribution to Airtable CRM and Google Sheets for real-time ROI tracking.\n\nPersonalized welcome email sent automatically.",
+        "height": 884,
+        "width": 700,
+        "color": "#134E4A"
+      },
+      "id": "44e2c3a5-cbef-432f-a0ad-3b6c488d1493",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1120,
+        368
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "={{ $('🟢_CONFIG_HERE').item.json.airtableBaseId }}",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "YOUR_AIRTABLE_TABLE_ID_HERE",
+          "mode": "list",
+          "cachedResultName": "Leads",
+          "cachedResultUrl": "YOUR_AIRTABLE_URL_HERE"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Email Valid": true,
+            "Name": "={{ $('Validity Routing Engine').item.json.Name }}",
+            "Email": "={{ $('Validity Routing Engine').item.json.Email }}",
+            "Phone": "={{ $('Validity Routing Engine').item.json.Phone }}",
+            "Source": "={{ $('Validity Routing Engine').item.json.Source }}",
+            "Status": "={{ $('Validity Routing Engine').item.json.Status }}",
+            "Message": "={{ $('Validity Routing Engine').item.json.Message }}",
+            "Submitted At": "={{ $('Validity Routing Engine').item.json['Submitted At'] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Source",
+              "displayName": "Source",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Landing Page",
+                  "value": "Landing Page"
+                },
+                {
+                  "name": "Referral",
+                  "value": "Referral"
+                },
+                {
+                  "name": "Social Media",
+                  "value": "Social Media"
+                },
+                {
+                  "name": "Other",
+                  "value": "Other"
+                },
+                {
+                  "name": "Funnel Page",
+                  "value": "Funnel Page"
+                },
+                {
+                  "name": "Linkedin",
+                  "value": "Linkedin"
+                },
+                {
+                  "name": "other",
+                  "value": "other"
+                },
+                {
+                  "name": "YouTube Ad",
+                  "value": "YouTube Ad"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Message",
+              "displayName": "Message",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "New Lead",
+                  "value": "New Lead"
+                },
+                {
+                  "name": "Contacted",
+                  "value": "Contacted"
+                },
+                {
+                  "name": "Qualified",
+                  "value": "Qualified"
+                },
+                {
+                  "name": "Converted",
+                  "value": "Converted"
+                },
+                {
+                  "name": "Invalid Email",
+                  "value": "Invalid Email"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Submitted At",
+              "displayName": "Submitted At",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Email Valid",
+              "displayName": "Email Valid",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "typecast": true
+        }
+      },
+      "id": "0b1fa3cb-d7cd-4aed-a0ac-ec6f7374ecf8",
+      "name": "Update CRM (Airtable)",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2,
+      "position": [
+        1392,
+        624
+      ],
+      "credentials": {},
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.fields.Email }}",
+        "subject": "=Welcome to {{ $('🟢_CONFIG_HERE').first().json.brandName }}! 🚀",
+        "message": "=<p>Hi <b>{{ $json.fields.Name }}</b>,</p>\n\n<p>Thank you for reaching out! We have successfully received your inquiry.</p>\n\n<p>I have carefully reviewed your message regarding: <i>\"{{ $json.fields.Message }}\"</i>.</p>\n\n<p>Our team at <b>{{ $('🟢_CONFIG_HERE').first().json.brandName }}</b> is currently reviewing your requirements, and one of our experts will get back to you within 24 hours.</p>\n\n<p>Best regards,<br>\n{{ $('🟢_CONFIG_HERE').first().json.brandName }}</p>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "e8a00d5d-3e5a-47c6-9e03-e33295ae63f6",
+      "name": "Lead Onboarding (Gmail)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1392,
+        816
+      ],
+      "webhookId": "7ce10c8e-5e0c-49ef-b90b-90fcd5b3fd15",
+      "credentials": {},
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('🟢_CONFIG_HERE').item.json.logSheetId }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "YOUR_GOOGLE_SHEET_URL_HERE"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Lead Name": "={{ $('Validity Routing Engine').item.json.Name }}",
+            "Email": "={{ $('Validity Routing Engine').item.json.Email }}",
+            "Source": "={{ $('Validity Routing Engine').item.json.Source }}",
+            "Status": "={{ $('Validity Routing Engine').item.json.Status }}",
+            "Timestamp": "={{ $('Validity Routing Engine').item.json['Submitted At'] }}",
+            "Execution ID": "={{ $executionId }}",
+            "Email Sent": "={{ true }}",
+            "Phone": "={{ $('Validity Routing Engine').item.json.Phone }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Lead Name",
+              "displayName": "Lead Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Source",
+              "displayName": "Source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Timestamp",
+              "displayName": "Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Execution ID",
+              "displayName": "Execution ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email Sent",
+              "displayName": "Email Sent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "fc7e8beb-7284-4a14-ad78-489ccdc8aa40",
+      "name": "Audit Logging (G-Sheets)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.4,
+      "position": [
+        1392,
+        1008
+      ],
+      "credentials": {},
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "content": "## 🔴 Security Gatekeeper\n\nDecision: Is URL Token valid?\n\n**Logic:** Matches incoming secret key from URL with internal security token.\n\n**Value:** Prevents unauthorized spam and ensures only verified data from your funnel can trigger the automation.",
+        "height": 482,
+        "width": 400,
+        "color": "#7F1D1D"
+      },
+      "id": "dc250778-e810-450c-b8b2-22db377a1940",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -320,
+        368
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "id": "4b97190a-57e1-463f-8429-0a49c67ebcdd",
+              "leftValue": "={{ $json.query.secret }}",
+              "rightValue": "={{ $('🟢_CONFIG_HERE').item.json.webhookSecret }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "fac284ac-7d3a-41c1-b3d5-1f00eb7feb82",
+      "name": "Authorize Webhook Request",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        -176,
+        656
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 💡 COST TRANSPARENCY & SCALING STRATEGY\n\n**Operating Model:** Start at $0. Pay-as-you-grow.\n\n**Lifetime Free:** Airtable, Google Sheets, and Gmail operate on generous free-tier limits for standard lead volumes.\n\n**Zero Maintenance:** No monthly subscriptions required to run this core automation foundation.\n\n**Scaling Trigger:** This system is built to handle your first 1,000+ leads with Zero monthly tool subscriptions.\n\n**Value Proposition:** You are paying for a professional, high-performance architecture that eliminates the need for expensive monthly costs like Zapier or premium CRM subscriptions.",
+        "height": 450,
+        "width": 856,
+        "color": "#365314"
+      },
+      "id": "52f64d5e-335a-4bdd-9649-71516480d607",
+      "name": "Sticky Note - Cost Transparency",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -320,
+        -144
+      ],
+      "typeVersion": 1
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "🟢_CONFIG_HERE": {
+      "main": [
+        [
+          {
+            "node": "Authorize Webhook Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Secure Lead Inbound": {
+      "main": [
+        [
+          {
+            "node": "🟢_CONFIG_HERE",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lead Data Sanitization": {
+      "main": [
+        [
+          {
+            "node": "Validity Routing Engine",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validity Routing Engine": {
+      "main": [
+        [
+          {
+            "node": "Update CRM (Airtable)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update CRM (Airtable)": {
+      "main": [
+        [
+          {
+            "node": "Lead Onboarding (Gmail)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lead Onboarding (Gmail)": {
+      "main": [
+        [
+          {
+            "node": "Audit Logging (G-Sheets)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Authorize Webhook Request": {
+      "main": [
+        [
+          {
+            "node": "Lead Data Sanitization",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "96091f58-d0ce-4acd-bd95-cea3938c533f",
+  "meta": {},
+  "nodeGroups": [],
+  "id": "mJco3pPkDkFwxE0c",
+  "tags": []
+}

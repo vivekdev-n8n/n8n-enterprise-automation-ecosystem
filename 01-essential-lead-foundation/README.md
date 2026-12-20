@@ -89,4 +89,3 @@ This open-source Tier-1 template focuses on simplicity and fast onboarding. For 
 - **Tier 3 — Enterprise ($297):** Adds Cloud/Local Ollama Privacy Gateway, dual AI strategy agents, HubSpot CRM sync, and Supabase zero-data-loss vault.
 
 👉 Available at **[vivekn8ndev.gumroad.com](https://vivekn8ndev.gumroad.com)** · Built by **[Vivek Kumar](https://www.linkedin.com/in/vivek-n8n-dev)**
-```

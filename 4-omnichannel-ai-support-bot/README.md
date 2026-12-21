@@ -73,7 +73,7 @@ Error Trigger ─▶ Supabase (failed_leads_backup) ─▶ Telegram Admin Alert
 
 - [`code-snippets/unified-channel-normalizer.js`](code-snippets/unified-channel-normalizer.js) — Normalizes `@n8n/chat` and Meta WhatsApp Cloud API webhooks into a single contract + detects `/resume`.
 - [`code-snippets/normalize-ai-output.js`](code-snippets/normalize-ai-output.js) — Defensive JSON/text parser tracking model source (`Groq` vs `Ollama`) and detecting human escalation cues.
-- [`sql/supabase-rag-schema.sql`](sql/supabase-rag-schema.sql) — Production `pgvector` schema (`VECTOR(1024)`), `match_documents` RPC, and `support_sessions` table.
+- [`code-snippets/supabase-rag-schema.sql`](code-snippets/supabase-rag-schema.sql) — Production `pgvector` schema (`VECTOR(1024)`), `match_documents` RPC, and `support_sessions` table.
 
 ---
 

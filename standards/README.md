@@ -1,32 +1,39 @@
-# 🏛️ Engineering Standards & Architecture Principles
+# 🏛️ Engineering Standards & Architecture Principles (21-Rule SOP)
 
-Every production n8n workflow in this ecosystem is designed and reviewed against an internal **20-point engineering SOP**. Below is a high-level summary of the principles applied across projects *(internal implementation playbooks and branding specifications are kept private)*.
+Every production n8n workflow in this ecosystem is designed, validated, and shipped against an internal **21-rule Standard Operating Procedure** (**16 Core Engineering Pillars** + **5 Visual & Documentation Standards**).
 
-### 🔒 Inbound Security & Data Privacy (Points 1–5)
-1. **Webhook Authentication:** All webhooks require token-gated query secrets or header authentication with explicit error responses (`401`, `400`).
-2. **Credential Isolation:** API keys, OAuth tokens, and secrets are managed strictly inside n8n Credentials Vault—never hardcoded in logic nodes.
-3. **Data Sovereignty:** Workflows handling sensitive PII support dynamic routing between Cloud LLMs and on-premise local models (`Ollama`).
-4. **PII Hygiene:** Minimized data retention policies and zero exposure of raw credentials in logs.
-5. **Input Sanitization:** Automated regex cleaning, name capitalization, and phone formatting before database ingestion.
+Below is the high-level public summary in serial order *(detailed implementation playbooks, internal prompts, exact color/layout math, and proprietary templates are kept private)*.
 
-### ⚡ Reliability & Fault Tolerance (Points 6–11)
-6. **Idempotency by Design:** Unique-key deduplication checks (`message_id`, `call_id`, `Email` upserts) prevent duplicate CRM entries and wasted LLM tokens.
-7. **Decoupled Error Recovery:** Independent `Error Trigger` watchdogs snapshot failed executions to persistent storage (`failed_leads_backup`) and dispatch real-time admin alerts.
-8. **API Resilience:** Rate limiting, automatic retries with backoff, timeouts, and explicit model/API fallbacks.
-9. **Complete Branching:** Every conditional branch (`IF` / `Switch`) and error path is explicitly handled with zero dead-end routes.
-10. **Zero-Crash Policies:** Critical execution nodes incorporate error-handling pathways to prevent pipeline termination.
-11. **Parallel Sync Consistency:** Asynchronous operations use wait gates/merge nodes to ensure multi-platform updates complete successfully.
+---
 
-### 📈 Maintainability & Scalability (Points 12–20)
-12. **Universal Blueprinting:** Non-sensitive client/environment parameters are centralized in a single configuration hub (`🟢_CONFIG_HERE`) for rapid multi-brand deployment.
-13. **Real Data Grounding:** AI agents are grounded in verified live lookups (CRM records, Knowledge Sheets, PDFs, web research, Calendar APIs) before generating outputs.
-14. **Human-in-the-Loop (HITL):** High-stakes communications default to safe drafts and approval alerts rather than blind auto-sending.
-15. **Observability & ROI:** Executions log structured audit metadata (`$execution.id`, status, model used, estimated time saved) for business visibility.
-16. **Pre-Export QA:** Mandatory schema-case matching, built-in variable verification, and secret-scrubbing before public/client delivery.
-17. **Zero-Cost Optimization:** Engineered to run production workloads on generous free tiers before triggering paid subscriptions.
-18. **Modular Architecture:** Monolithic logic is broken down into manageable functional blocks to maintain clean execution canvases.
-19. **Version Control Discipline:** Routine repository backups, JSON exports, and credential audits.
-20. **Client-Agnostic Design:** Reusable architecture that allows switching clients or funnels in under 5 minutes.
+## ⚙️ Core Engineering Pillars (Rules 1–16)
+
+1. **Webhook Security & Authentication** — Every inbound webhook is protected with Header Auth, HMAC signatures, or secret-token validation; no open unauthenticated endpoints.
+2. **Local-First Data Privacy (PII Protection)** — Sensitive data (names, emails, private records) can be routed to local on-premise models (`Ollama`) so PII stays off public cloud LLMs when required.
+3. **Modular Architecture (Mode-Based Design)** — Balances usability and scale: self-contained, color-coded lanes for single-file client templates (**Mode A**), and reusable sub-workflows via `Execute Workflow` for complex production deployments exceeding 20 functional nodes (**Mode B**).
+4. **Advanced Error Handling & Fallbacks** — Zero-crash architecture using `Continue on Fail`, dedicated error-routing paths, and secondary API or local-LLM fallback chains.
+5. **Rate Limiting & Batching** — Protects free-tier and production APIs with loop batching (`Split In Batches` for >5 items) and controlled `Wait` delays to prevent `429` throttling.
+6. **Real Data Injection (Search/Context-Augmented Generation)** — Eliminates blind LLM hallucinations by retrieving verified live data (search APIs, CRM history, Knowledge Sheets, PDFs, or Calendar events) before AI processing.
+7. **Human-in-the-Loop (HITL)** — High-stakes outgoing communications (sales emails, client escalations, CRM updates) default to safe drafts or Telegram/Slack approval gates.
+8. **State & Memory Management** — Conversational AI agents maintain multi-turn context via Postgres, Redis, or Window Buffer Memory.
+9. **Zero-Cost Optimization** — Prioritizes fast, free-tier or local engines (**Groq** / **Ollama**) before falling back to paid cloud LLM credits.
+10. **Audit Logging & ROI Tracking** — Workflows terminate with structured execution logs (timestamp, status, items processed, estimated time/cost saved) in Google Sheets or Airtable.
+11. **Universal Blueprinting & Credential Isolation** — Non-sensitive environment parameters are centralized in a single `🟢_CONFIG_HERE` hub for `<5 min` client switching, while all API keys, OAuth tokens, and webhook secrets remain strictly inside **n8n Credentials Vault** or `$env`.
+12. **Idempotency & Deduplication** — Enforces Search/Upsert and unique-key database locks (`message_id`, `call_id`, `event_id`, `Email`) before writes or outbound sends to prevent duplicates on retries.
+13. **Complete Branching & HTTP Response Standard** — Every conditional path (`IF` / `Switch`) is explicitly wired with zero dead ends, and webhooks return explicit HTTP codes (`200`, `400`, `401`).
+14. **HTTP Request Resilience, Retries & Pagination** — Custom REST calls enforce retries with backoff (max 3), explicit timeouts, cursor/page pagination on list endpoints, and null/error checks after `Continue on Fail`.
+15. **Pre-Export Expression & Schema Audit** — Mandatory QA pass checking structured-output key casing, built-in n8n variable syntax (`$execution.id`), dynamic config wiring (no leftover hardcoded IDs), and independent Error Trigger references.
+16. **Execution Logging & PII Data Hygiene (GDPR)** — Defines execution-saving/retention policies and avoids logging raw credentials or unnecessary private payloads in audit sheets.
+
+---
+
+## 🎨 Visual, Documentation & Delivery Standards (Rules 17–21)
+
+17. **Standardized Setup Documentation & Fail-Safe Warnings** — Every workflow includes a clean top-level Setup Guide detailing tier classification, database prerequisites, capabilities, and explicit manual checks for independent Safety Net nodes.
+18. **Consistent Visual Hierarchy & Color-Coded Lanes** — Functional domains (security, privacy, data enrichment, AI, HITL, rate limiting, audit, error handling) are grouped into a consistent, non-repeating lane system for instant readability.
+19. **High-Contrast Functional Iconography** — All module headers use clean, consistent icon-prefixed uppercase labels without numbering clutter for fast scanning and debugging.
+20. **Cost Transparency & Scaling Disclosure** — Production canvases document lifetime-free tools, scalable free-tier limits, and clear upgrade triggers so stakeholders understand true operating costs.
+21. **Outcome-Oriented Module Summaries & Zero-Leak Packaging** — Every module explains both its technical implementation and concrete business ROI, paired with strict pre-export scrubbing (`pinData: {}`, `credentials: {}`, and placeholder-only config) prior to public or client handoff.
 
 ---
 

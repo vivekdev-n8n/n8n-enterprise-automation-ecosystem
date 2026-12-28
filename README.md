@@ -25,6 +25,7 @@ Every system in this repository adheres to strict production standards documente
 | **[01. Essential Lead Capture & Welcome System](01-essential-lead-foundation/)** | n8n, Webhook, Airtable, Gmail, Google Sheets | Token auth, JS regex sanitization, validity routing, dual-sync logging (<2s) | 🟢 **Open-Source (`.json` included)** |
 | **[02. Multi-Agent Lead Intelligence Engine](02-ai-lead-intelligence-enterprise/)** | n8n, Groq, Tavily, Ollama, HubSpot, Airtable, Supabase, Telegram | Dual-agent research & sales strategy, Privacy Gateway, Supabase backup vault | 🛒 [Enterprise Bundle ($297)](https://vivekn8ndev.gumroad.com) |
 | **[03. Universal Gmail AI Manager & Triage OS](03-universal-gmail-ai-manager/)** | n8n, Gmail, Google Calendar, Sheets KB, PDF Extract, Groq/Ollama, Supabase, Airtable, Telegram | Full thread + PDF RAG, live Calendar slot checks, safe drafts, `message_id` dedup | 🛒 [Enterprise Bundle ($297)](https://vivekn8ndev.gumroad.com) |
+| **[05. Zero Missed Call & Voice AI Recovery](05-zero-missed-call-voice-ai/)** | n8n, Dograh Voice AI, Supabase, Google Gemini (Audio), Groq/Ollama, G-Calendar, Airtable, Telegram | Pre/post-call webhooks, Gemini voice-note transcription, Telegram `/callback`, ROI tracking | 🛒 [Enterprise Bundle ($297)](https://vivekn8ndev.gumroad.com) |
 
 *In Active Testing:* **Omnichannel AI Support Bot (WhatsApp + Web + Supabase pgvector RAG)** · **Zero Missed Call & Voice AI Recovery (Dograh Open-Source)**
 

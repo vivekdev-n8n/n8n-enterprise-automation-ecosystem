@@ -4,7 +4,7 @@
 
 A production-tested, Tier-3 **n8n Voice AI Receptionist & Missed-Call Recovery System**. It leverages the open-source **Dograh Voice AI (BSD-2)** engine to answer missed or after-hours calls, perform real-time pre-call Airtable CRM lookups and Google Calendar slot checks in `<2` seconds, execute post-call AI urgency triage (Groq vs Ollama), and provide 1-tap owner control via **Telegram** (including text or voice-note commands transcribed via **Google Gemini** to trigger automated outbound calls).
 
-> 🛒 **Commercial Enterprise Asset:** Full tested `.json`, Supabase SQL schema, Dograh webhook templates, and 3 PDF deployment handbooks available on **[Gumroad ($297)](https://vivekn8ndev.gumroad.com)** *(paid JSON intentionally excluded from this public portfolio repo)*.
+> 🛒 **Commercial Enterprise Asset:** Full tested `.json`, Supabase SQL schema, Dograh webhook templates, and 3 PDF deployment handbooks available on **[Gumroad ($297)](https://vivekn8ndev.gumroad.com/l/n8n-ai-voice-receptionist)** *(paid JSON intentionally excluded from this public portfolio repo)*.
 
 ---
 

@@ -4,7 +4,7 @@
 
 A production-tested, Tier-3 **n8n Omnichannel Customer Support & Live Booking System**. A single AI brain serves both an embedded **`@n8n/chat` Website Widget** and **Meta WhatsApp Cloud API**, backed by an auto-syncing **Google Drive → Supabase `pgvector` RAG** pipeline, **Cohere Reranking**, **Postgres Chat Memory**, live **Google Calendar** booking, and automatic **`bot_paused`** human handoff.
 
-> 🛒 **Commercial Enterprise Asset:** Full tested `.json`, `@n8n/chat` embed snippet, and 3 PDF deployment handbooks available on **[Gumroad ($297)](https://vivekn8ndev.gumroad.com)** *(paid JSON intentionally excluded from this public portfolio repo)*.
+> 🛒 **Commercial Enterprise Asset:** Full tested `.json`, `@n8n/chat` embed snippet, and 3 PDF deployment handbooks available on **[Gumroad ($297)](https://vivekn8ndev.gumroad.com/l/n8n-ai-support-bot-rag)** *(paid JSON intentionally excluded from this public portfolio repo)*.
 
 ---
 

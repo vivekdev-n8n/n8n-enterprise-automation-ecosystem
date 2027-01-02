@@ -4,7 +4,7 @@
 
 A commercial, Tier-3 **n8n Lead Intelligence & CRM Orchestration System** engineered for agencies, SaaS teams, and B2B sales operations. It replaces manual lead research with dual-agent AI qualification, GDPR-oriented cloud/local LLM routing, HubSpot + Airtable + Supabase multi-sync, and a decoupled zero-data-loss error recovery vault.
 
-> 🛒 **Commercial Enterprise Asset:** Full import-ready `.json` + 3 PDF deployment handbooks available on **[Gumroad ($297)](https://vivekn8ndev.gumroad.com)** *(paid JSON intentionally excluded from this public portfolio repo)*.
+> 🛒 **Commercial Enterprise Asset:** Full import-ready `.json` + 3 PDF deployment handbooks available on **[Gumroad ($297)](https://vivekn8ndev.gumroad.com/l/n8n-ai-lead-engine-enterprise)** *(paid JSON intentionally excluded from this public portfolio repo)*.
 
 ---
 

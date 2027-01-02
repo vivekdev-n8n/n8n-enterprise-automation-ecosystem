@@ -4,7 +4,7 @@
 
 A production-tested, Tier-3 **n8n Inbox Intelligence Engine** designed to work universally across 4 high-ticket niches: **Real Estate Brokerages**, **Local Service Businesses**, **SaaS Startups**, and **Digital Marketing Agencies**. It combines pre-AI Supabase idempotency locking, full thread + PDF context injection, Cloud/Local LLM privacy routing with automatic fallback, live Google Calendar slot scheduling, safe HTML drafts, and Telegram HITL alerts.
 
-> 🛒 **Commercial Enterprise Asset:** Full tested `.json`, 1-click Supabase SQL script, and 3 PDF guides available on **[Gumroad ($297)](https://vivekn8ndev.gumroad.com)** *(paid JSON intentionally excluded from this public portfolio repo)*.
+> 🛒 **Commercial Enterprise Asset:** Full tested `.json`, 1-click Supabase SQL script, and 3 PDF guides available on **[Gumroad ($297)](https://vivekn8ndev.gumroad.com/l/n8n-gmail-ai-manager)** *(paid JSON intentionally excluded from this public portfolio repo)*.
 
 ---
 
